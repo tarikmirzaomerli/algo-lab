@@ -7,6 +7,7 @@
 [![Tests Passing](https://img.shields.io/badge/Tests-533_Passed-4a6b53?style=for-the-badge&logo=vitest)](https://vitest.dev/)
 [![Bilingual](https://img.shields.io/badge/i18n-TR_%7C_EN-c88e32?style=for-the-badge)](https://algo-lab-app.netlify.app/)
 [![Theme](https://img.shields.io/badge/Theme-Light_%7C_Dark-2b2623?style=for-the-badge)](https://algo-lab-app.netlify.app/)
+[![CI](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml)
 
 > **AlgoLab 2.0**, algoritmaları ve veri yapılarını metin yığınları yerine **etkileşimli görsel metaforlar, çift yönlü zaman yolculuğu oynatıcısı, canlı Big-O analizleri ve senkronize sözde kod** ile adım adım öğreten modern bir simülasyon platformudur.
 
