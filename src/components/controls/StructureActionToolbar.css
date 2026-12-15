@@ -211,3 +211,37 @@
   cursor: pointer;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
 }
+
+.traversal-tab.active {
+  background: var(--text-primary, #2b2623);
+  color: var(--text-inverse, #f9f6f0);
+}
+
+.graph-select-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0.3rem 0.7rem;
+  background: var(--bg-card, #ffffff);
+  border: 1.5px solid var(--border-tactile, #e6dfd5);
+  border-radius: 9999px;
+  box-shadow: var(--shadow-tactile-sm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text-secondary, #6e6760);
+}
+
+.graph-select-label {
+  white-space: nowrap;
+}
+
+.graph-node-select {
+  border: none;
+  background: transparent;
+  color: var(--text-primary, #2b2623);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.82rem;
+  font-weight: 800;
+  cursor: pointer;
+  outline: none;
+}

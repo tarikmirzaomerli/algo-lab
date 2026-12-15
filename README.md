@@ -4,7 +4,7 @@
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
-[![Tests Passing](https://img.shields.io/badge/Tests-533_Passed-4a6b53?style=for-the-badge&logo=vitest)](https://vitest.dev/)
+[![Tests Passing](https://img.shields.io/badge/Tests-540_Passed-4a6b53?style=for-the-badge&logo=vitest)](https://vitest.dev/)
 [![Bilingual](https://img.shields.io/badge/i18n-TR_%7C_EN-c88e32?style=for-the-badge)](https://algo-lab-app.netlify.app/)
 [![Theme](https://img.shields.io/badge/Theme-Light_%7C_Dark-2b2623?style=for-the-badge)](https://algo-lab-app.netlify.app/)
 [![CI](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml)
@@ -37,6 +37,12 @@
 - **Jump Search** ($\sqrt{n}$ Blok Sıçrama Araması)
 - **Interpolation Search** (Matematiksel Enterpolasyon Araması)
 - **Exponential Search** ($2^i$ Üstel Aralık Sınırlandırma ve İkili Arama)
+
+### 5. 🕸️ Graf Algoritmaları (Graph Algorithms)
+- **Breadth-First Search (BFS)**: Canlı FIFO Kuyruk (`Queue`) şeridi, katman katman tarama ve en az kenarlı yol vurgusu.
+- **Depth-First Search (DFS)**: Canlı LIFO Yığın (`Stack`) şeridi ve derinlemesine yol keşfi.
+- **Dijkstra's Shortest Path (En Kısa Yol)**: Ağırlıklı kenarlar, canlı mesafe etiketleri (`d=...`), öncelik kuyruğu (`PQ`), kenar gevşetme (edge relaxation) vurgusu ve minimum maliyetli en kısa yol rekonstrüksiyonu.
+- **3 Hazır Topoloji & İnteraktif Hedef Seçimi**: *Klasik Graf*, *Kısa Yol Tuzağı (Shortcut Trap)* ve *Ağ Topolojisi* üzerinde başlangıç/hedef düğüm seçimi.
 
 ### 5. 🌐 Çift Dilli Destek (Bilingual TR / EN)
 - Tek tıkla **Türkçe** ve **İngilizce** arasında geçiş yapabilme (`TR | EN`).
@@ -110,7 +116,7 @@ Tarayıcınızda `http://localhost:5173` adresine giderek uygulamayı inceleyebi
 
 ## 🧪 Testleri Çalıştırma
 
-AlgoLab, 35 test dosyasında **533 adet birim ve entegrasyon testine** sahiptir:
+AlgoLab, 37 test dosyasında **540 adet birim ve entegrasyon testine** sahiptir:
 
 ```bash
 # Testleri tek seferde koşturmak için:

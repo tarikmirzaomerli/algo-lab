@@ -1,6 +1,6 @@
 import React from 'react';
 import { CATEGORY_GROUPS, ALL_VISUALIZER_ITEMS } from '../../algorithms/registry';
-import { Code2, Layers, GitFork, ArrowDownUp, Search, Sun, Moon, Globe } from 'lucide-react';
+import { Code2, Layers, GitFork, ArrowDownUp, Search, Share2, Sun, Moon, Globe } from 'lucide-react';
 import type { Language, Translations } from '../../i18n/translations';
 import './TopNavBar.css';
 
@@ -40,6 +40,8 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
         return <ArrowDownUp size={15} />;
       case 'searching':
         return <Search size={15} />;
+      case 'graph':
+        return <Share2 size={15} />;
       default:
         return <Layers size={15} />;
     }
@@ -59,6 +61,7 @@ export const TopNavBar: React.FC<TopNavBarProps> = ({
     if (catId === 'tree') return t.categories.tree;
     if (catId === 'sorting') return t.categories.sorting;
     if (catId === 'searching') return t.categories.searching;
+    if (catId === 'graph') return t.categories.graph;
     return catId;
   };
 

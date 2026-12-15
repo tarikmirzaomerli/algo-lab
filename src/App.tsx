@@ -56,6 +56,14 @@ import { generateBinarySearchSnapshots } from './algorithms/searching/binarySear
 import { generateJumpSearchSnapshots } from './algorithms/searching/jumpSearch';
 import { generateInterpolationSearchSnapshots } from './algorithms/searching/interpolationSearch';
 import { generateExponentialSearchSnapshots } from './algorithms/searching/exponentialSearch';
+import {
+  GRAPH_PRESETS,
+  type GraphPresetId,
+  type GraphSnapshotState,
+} from './algorithms/graph/graphPresets';
+import { generateGraphBFSSnapshots } from './algorithms/graph/bfs';
+import { generateGraphDFSSnapshots } from './algorithms/graph/dfs';
+import { generateDijkstraSnapshots } from './algorithms/graph/dijkstra';
 
 // Layout & Controls
 import { TopNavBar } from './components/layout/TopNavBar';
@@ -63,6 +71,7 @@ import { TransportDock } from './components/controls/TransportDock';
 import { StructureActionToolbar } from './components/controls/StructureActionToolbar';
 import { CodeDrawer } from './components/layout/CodeDrawer';
 import { ArrayVisualizer } from './components/visualizers/ArrayVisualizer';
+import { GraphSnapshotVisualizer } from './components/visualizers/GraphSnapshotVisualizer';
 import { generateArrayByPreset } from './utils/arrayGenerator';
 
 import './App.css';
@@ -115,6 +124,11 @@ export const App: React.FC = () => {
     generateArrayByPreset('random', 10)
   );
   const [currentTarget, setCurrentTarget] = useState<number>(initialArray[0] || 42);
+
+  // Graph persistent states
+  const [graphPreset, setGraphPreset] = useState<GraphPresetId>('classic');
+  const [graphStartNode, setGraphStartNode] = useState<string>(GRAPH_PRESETS.classic.defaultStart);
+  const [graphTargetNode, setGraphTargetNode] = useState<string>(GRAPH_PRESETS.classic.defaultTarget);
 
   // Playback Engine Hook
   const {
@@ -191,13 +205,33 @@ export const App: React.FC = () => {
           generatedSnapshots = generateExponentialSearchSnapshots(sorted, customTarget);
           break;
         }
+        case 'graph-bfs':
+          generatedSnapshots = generateGraphBFSSnapshots(graphPreset, graphStartNode, graphTargetNode);
+          break;
+        case 'graph-dfs':
+          generatedSnapshots = generateGraphDFSSnapshots(graphPreset, graphStartNode, graphTargetNode);
+          break;
+        case 'graph-dijkstra':
+          generatedSnapshots = generateDijkstraSnapshots(graphPreset, graphStartNode, graphTargetNode);
+          break;
         default:
           generatedSnapshots = generateBubbleSortSnapshots(customArr);
       }
 
       setSnapshots(generatedSnapshots);
     },
-    [stackState, queueState, llState, bstState, initialArray, currentTarget, setSnapshots]
+    [
+      stackState,
+      queueState,
+      llState,
+      bstState,
+      initialArray,
+      currentTarget,
+      graphPreset,
+      graphStartNode,
+      graphTargetNode,
+      setSnapshots,
+    ]
   );
 
   useEffect(() => {
@@ -399,6 +433,42 @@ export const App: React.FC = () => {
     rebuildItemSnapshots(selectedItemId, newTarget, initialArray);
   };
 
+  // Graph handlers
+  const handleSelectGraphPreset = (presetId: GraphPresetId) => {
+    const def = GRAPH_PRESETS[presetId];
+    setGraphPreset(presetId);
+    setGraphStartNode(def.defaultStart);
+    setGraphTargetNode(def.defaultTarget);
+  };
+
+  const handleGraphNodeClick = (nodeId: string) => {
+    if (nodeId === graphStartNode) return;
+    setGraphTargetNode(nodeId);
+  };
+
+  const activeGraphDef = GRAPH_PRESETS[graphPreset];
+  const fallbackGraphState: GraphSnapshotState = {
+    presetId: activeGraphDef.id,
+    nodes: activeGraphDef.nodes,
+    edges: activeGraphDef.edges,
+    startNodeId: graphStartNode,
+    targetNodeId: graphTargetNode,
+    currentNodeId: graphStartNode,
+    visitedOrder: [],
+    frontier: [],
+    frontierKind:
+      selectedItemId === 'graph-dfs'
+        ? 'stack'
+        : selectedItemId === 'graph-dijkstra'
+        ? 'pq'
+        : 'queue',
+    activeEdgeId: null,
+    relaxedEdgeId: null,
+    shortestPathNodes: [],
+    shortestPathEdges: [],
+    isWeighted: selectedItemId === 'graph-dijkstra',
+  };
+
   const currentMetadata = getItemMetadata(selectedItemId);
   const isSortedSearch = [
     'binary-search',
@@ -454,6 +524,13 @@ export const App: React.FC = () => {
             onPresetArray={handlePresetArray}
             currentTarget={currentTarget}
             onRandomizeTarget={handleRandomizeTarget}
+            graphPreset={graphPreset}
+            graphNodes={activeGraphDef.nodes.map((n) => n.id)}
+            graphStartNode={graphStartNode}
+            graphTargetNode={graphTargetNode}
+            onSelectGraphPreset={handleSelectGraphPreset}
+            onSelectGraphStart={setGraphStartNode}
+            onSelectGraphTarget={setGraphTargetNode}
           />
 
           {/* Interactive Viewport Canvas */}
@@ -490,8 +567,18 @@ export const App: React.FC = () => {
               />
             )}
 
+            {selectedItemId.startsWith('graph-') && (
+              <GraphSnapshotVisualizer
+                snapshot={currentSnapshot as StepSnapshot<GraphSnapshotState>}
+                fallbackState={fallbackGraphState}
+                t={t}
+                onNodeClick={handleGraphNodeClick}
+              />
+            )}
+
             {/* Sorting & Searching Bar Visualizer */}
-            {!['stack', 'queue', 'linked-list', 'bst'].includes(selectedItemId) && (
+            {!['stack', 'queue', 'linked-list', 'bst'].includes(selectedItemId) &&
+              !selectedItemId.startsWith('graph-') && (
               <ArrayVisualizer
                 snapshot={currentSnapshot as StepSnapshot<ArrayAlgorithmState>}
                 initialArray={

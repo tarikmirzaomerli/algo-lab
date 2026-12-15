@@ -13,6 +13,9 @@ import { BINARY_SEARCH_METADATA } from './searching/binarySearch';
 import { JUMP_SEARCH_METADATA } from './searching/jumpSearch';
 import { INTERPOLATION_SEARCH_METADATA } from './searching/interpolationSearch';
 import { EXPONENTIAL_SEARCH_METADATA } from './searching/exponentialSearch';
+import { GRAPH_BFS_METADATA } from './graph/bfs';
+import { GRAPH_DFS_METADATA } from './graph/dfs';
+import { GRAPH_DIJKSTRA_METADATA } from './graph/dijkstra';
 
 export const ALL_VISUALIZER_ITEMS: Record<string, VisualizerItemMetadata> = {
   // Linear Data Structures
@@ -36,6 +39,11 @@ export const ALL_VISUALIZER_ITEMS: Record<string, VisualizerItemMetadata> = {
   'jump-search': JUMP_SEARCH_METADATA,
   'interpolation-search': INTERPOLATION_SEARCH_METADATA,
   'exponential-search': EXPONENTIAL_SEARCH_METADATA,
+
+  // Graph Algorithms
+  'graph-bfs': GRAPH_BFS_METADATA,
+  'graph-dfs': GRAPH_DFS_METADATA,
+  'graph-dijkstra': GRAPH_DIJKSTRA_METADATA,
 };
 
 export interface CategoryGroup {
@@ -75,6 +83,12 @@ export const CATEGORY_GROUPS: CategoryGroup[] = [
       'interpolation-search',
       'exponential-search',
     ],
+  },
+  {
+    id: 'graph',
+    name: 'Graf Algoritmaları',
+    icon: 'Share2',
+    itemIds: ['graph-bfs', 'graph-dfs', 'graph-dijkstra'],
   },
 ];
 

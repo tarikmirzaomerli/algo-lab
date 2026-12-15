@@ -231,7 +231,8 @@ describe('ControlBar UI Component Unit & Behavior Tests', () => {
       await user.clear(textarea);
 
       const fiftyOneNumbers = Array.from({ length: 51 }, (_, i) => i + 1).join(', ');
-      await user.type(textarea, fiftyOneNumbers);
+      await user.click(textarea);
+      await user.paste(fiftyOneNumbers);
 
       const submitBtn = screen.getByRole('button', { name: /diziyi uygula/i });
       await user.click(submitBtn);

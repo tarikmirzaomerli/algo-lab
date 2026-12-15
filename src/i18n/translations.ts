@@ -11,6 +11,7 @@ export interface Translations {
     tree: string;
     sorting: string;
     searching: string;
+    graph: string;
   };
 
   // Common Controls
@@ -103,6 +104,22 @@ export interface Translations {
     visitedOrder: string;
     rule: string;
   };
+  graph: {
+    nodes: string;
+    edges: string;
+    start: string;
+    target: string;
+    totalCost: string;
+    hops: string;
+    queueLabel: string;
+    stackLabel: string;
+    pqLabel: string;
+    visitedOrder: string;
+    shortestPath: string;
+    presetClassic: string;
+    presetDiamond: string;
+    presetNetwork: string;
+  };
 
   // Algorithm Names
   algoNames: Record<string, { name: string; shortName: string; desc: string }>;
@@ -117,6 +134,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       tree: 'Ağaç Yapıları',
       sorting: 'Sıralama Algoritmaları',
       searching: 'Arama Algoritmaları',
+      graph: 'Graf Algoritmaları',
     },
     pseudocode: 'Sözde Kod',
     close: 'Kapat',
@@ -203,6 +221,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       visitedOrder: 'ZİYARET SIRASI:',
       rule: 'Sol < Kök < Sağ',
     },
+    graph: {
+      nodes: 'Düğüm',
+      edges: 'Kenar',
+      start: 'Başlangıç',
+      target: 'Hedef',
+      totalCost: 'En Kısa Maliyet',
+      hops: 'Adım Sayısı',
+      queueLabel: 'KUYRUK (QUEUE):',
+      stackLabel: 'YIĞIN (STACK):',
+      pqLabel: 'ÖNCELİK KUYRUĞU (PQ):',
+      visitedOrder: 'ZİYARET SIRASI:',
+      shortestPath: 'BULUNAN YOL:',
+      presetClassic: 'Klasik Graf',
+      presetDiamond: 'Kısa Yol Tuzağı',
+      presetNetwork: 'Ağ Topolojisi',
+    },
     algoNames: {
       'bubble-sort': {
         name: 'Bubble Sort (Baloncuk Sıralaması)',
@@ -254,6 +288,21 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         shortName: 'Exponential Search',
         desc: '2’nin kuvvetleri şeklinde üstel sıçrayıp aralığı daraltan ve İkili Arama yapan algoritma.',
       },
+      'graph-bfs': {
+        name: 'Breadth-First Search (BFS)',
+        shortName: 'BFS',
+        desc: 'Kuyruk (FIFO) kullanarak grafı katman katman tarar ve ağırlıksız graflarda en az kenarlı yolu bulur.',
+      },
+      'graph-dfs': {
+        name: 'Depth-First Search (DFS)',
+        shortName: 'DFS',
+        desc: 'Yığın (LIFO) kullanarak grafın dallarında derinlemesine ilerler ve geri izleme (backtrack) yapar.',
+      },
+      'graph-dijkstra': {
+        name: "Dijkstra's Shortest Path (En Kısa Yol)",
+        shortName: 'Dijkstra',
+        desc: 'Pozitif ağırlıklı graflarda kenar gevşetme ve öncelik kuyruğu ile minimum maliyetli en kısa yolu bulur.',
+      },
     },
   },
   en: {
@@ -264,6 +313,7 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       tree: 'Tree Structures',
       sorting: 'Sorting Algorithms',
       searching: 'Searching Algorithms',
+      graph: 'Graph Algorithms',
     },
     pseudocode: 'Pseudocode',
     close: 'Close',
@@ -350,6 +400,22 @@ export const TRANSLATIONS: Record<Language, Translations> = {
       visitedOrder: 'VISITED ORDER:',
       rule: 'Left < Parent < Right',
     },
+    graph: {
+      nodes: 'Nodes',
+      edges: 'Edges',
+      start: 'Start',
+      target: 'Goal',
+      totalCost: 'Shortest Cost',
+      hops: 'Hops',
+      queueLabel: 'QUEUE (FIFO):',
+      stackLabel: 'STACK (LIFO):',
+      pqLabel: 'PRIORITY QUEUE:',
+      visitedOrder: 'VISITED ORDER:',
+      shortestPath: 'DISCOVERED PATH:',
+      presetClassic: 'Classic Graph',
+      presetDiamond: 'Shortcut Trap',
+      presetNetwork: 'Mesh Network',
+    },
     algoNames: {
       'bubble-sort': {
         name: 'Bubble Sort',
@@ -400,6 +466,21 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         name: 'Exponential Search',
         shortName: 'Exponential Search',
         desc: 'Search algorithm that bounds range by powers of 2 and performs binary search.',
+      },
+      'graph-bfs': {
+        name: 'Breadth-First Search (BFS)',
+        shortName: 'BFS',
+        desc: 'Explores the graph level by level using a FIFO Queue and guarantees minimum-hop paths.',
+      },
+      'graph-dfs': {
+        name: 'Depth-First Search (DFS)',
+        shortName: 'DFS',
+        desc: 'Explores as far as possible along each branch using a LIFO Stack before backtracking.',
+      },
+      'graph-dijkstra': {
+        name: "Dijkstra's Shortest Path",
+        shortName: 'Dijkstra',
+        desc: 'Finds the minimum-cost shortest path in weighted graphs using a Priority Queue and edge relaxation.',
       },
     },
   },

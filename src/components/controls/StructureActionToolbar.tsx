@@ -10,6 +10,7 @@ import {
   ListOrdered,
 } from 'lucide-react';
 import type { Translations } from '../../i18n/translations';
+import type { GraphPresetId } from '../../algorithms/graph/graphPresets';
 import './StructureActionToolbar.css';
 
 interface StructureActionToolbarProps {
@@ -44,6 +45,14 @@ interface StructureActionToolbarProps {
   currentTarget?: number;
   onRandomizeTarget?: () => void;
   onSetCustomTarget?: (target: number) => void;
+  // Graph Algorithms
+  graphPreset?: GraphPresetId;
+  graphNodes?: string[];
+  graphStartNode?: string;
+  graphTargetNode?: string;
+  onSelectGraphPreset?: (preset: GraphPresetId) => void;
+  onSelectGraphStart?: (nodeId: string) => void;
+  onSelectGraphTarget?: (nodeId: string) => void;
 }
 
 export const StructureActionToolbar: React.FC<StructureActionToolbarProps> = ({
@@ -73,6 +82,13 @@ export const StructureActionToolbar: React.FC<StructureActionToolbarProps> = ({
   currentTarget,
   onRandomizeTarget,
   onSetCustomTarget: _onSetCustomTarget,
+  graphPreset = 'classic',
+  graphNodes = [],
+  graphStartNode = 'A',
+  graphTargetNode = 'G',
+  onSelectGraphPreset,
+  onSelectGraphStart,
+  onSelectGraphTarget,
 }) => {
   const [inputValue, setInputValue] = useState<string>('45');
 
@@ -322,6 +338,64 @@ export const StructureActionToolbar: React.FC<StructureActionToolbarProps> = ({
               className="pill-range-slider"
             />
           </div>
+        </div>
+      )}
+
+      {/* 7. GRAPH ALGORITHM CONTROLS (BFS / DFS / Dijkstra) */}
+      {selectedItemId.startsWith('graph-') && (
+        <div className="toolbar-row">
+          <div className="traversal-pill-group" role="group" aria-label="Graph Presets">
+            <button
+              onClick={() => onSelectGraphPreset?.('classic')}
+              className={`traversal-tab ${graphPreset === 'classic' ? 'active' : ''}`}
+            >
+              <span>{t.graph.presetClassic}</span>
+            </button>
+            <button
+              onClick={() => onSelectGraphPreset?.('diamond')}
+              className={`traversal-tab ${graphPreset === 'diamond' ? 'active' : ''}`}
+            >
+              <span>{t.graph.presetDiamond}</span>
+            </button>
+            <button
+              onClick={() => onSelectGraphPreset?.('network')}
+              className={`traversal-tab ${graphPreset === 'network' ? 'active' : ''}`}
+            >
+              <span>{t.graph.presetNetwork}</span>
+            </button>
+          </div>
+
+          <label className="graph-select-pill">
+            <span className="graph-select-label">{t.graph.start}:</span>
+            <select
+              value={graphStartNode}
+              onChange={(e) => onSelectGraphStart?.(e.target.value)}
+              className="graph-node-select"
+              aria-label={t.graph.start}
+            >
+              {graphNodes.map((id) => (
+                <option key={id} value={id}>
+                  {id}
+                </option>
+              ))}
+            </select>
+          </label>
+
+          <label className="graph-select-pill">
+            <span className="graph-select-label">{t.graph.target}:</span>
+            <select
+              value={graphTargetNode}
+              onChange={(e) => onSelectGraphTarget?.(e.target.value)}
+              className="graph-node-select"
+              aria-label={t.graph.target}
+            >
+              {graphNodes.map((id) => (
+                <option key={id} value={id}>
+                  {id}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
       )}
     </div>

@@ -1,0 +1,281 @@
+.graph-snap-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  min-height: 440px;
+  padding: 1.25rem 1.5rem;
+  box-sizing: border-box;
+  gap: 0.85rem;
+}
+
+.graph-status-ribbon {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.6rem;
+}
+
+.graph-badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.32rem 0.8rem;
+  background: var(--bg-card, #ffffff);
+  border: 1px solid var(--border-tactile, #e6dfd5);
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-primary, #2b2623);
+  box-shadow: var(--shadow-tactile-sm);
+}
+
+.graph-badge-pill.secondary {
+  background: var(--bg-canvas-subtle, #f4efea);
+  color: var(--text-secondary, #6e6760);
+}
+
+.graph-badge-pill.success {
+  background: var(--color-settled-bg, #eef5f0);
+  border-color: var(--color-settled-border, #9fc4a7);
+  color: var(--color-settled, #4a6b53);
+}
+
+.graph-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-active, #5e825d);
+}
+
+.graph-canvas-stage {
+  width: 100%;
+  max-width: 700px;
+  height: 335px;
+  background: var(--bg-card-muted, #fbf9f5);
+  border: 1.5px solid var(--border-tactile, #e6dfd5);
+  border-radius: 14px;
+  box-shadow: inset 0 0 15px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.graph-snap-svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.graph-edge-line {
+  stroke: var(--border-tactile, #d8cfc3);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  transition: stroke 0.2s ease, stroke-width 0.2s ease;
+}
+
+.graph-edge-line.edge-active {
+  stroke: var(--color-pointer, #c88e32);
+  stroke-width: 4;
+}
+
+.graph-edge-line.edge-relaxed {
+  stroke: var(--color-mutate, #c86d51);
+  stroke-width: 4.5;
+}
+
+.graph-edge-line.edge-path {
+  stroke: var(--color-settled, #4a6b53);
+  stroke-width: 5;
+}
+
+.graph-weight-pill {
+  fill: var(--bg-card, #ffffff);
+  stroke: var(--border-tactile, #e6dfd5);
+  stroke-width: 1.4;
+  transition: all 0.2s ease;
+}
+
+.graph-weight-pill.weight-active {
+  fill: var(--color-pointer-bg, #fef7eb);
+  stroke: var(--color-pointer, #c88e32);
+}
+
+.graph-weight-pill.weight-relaxed {
+  fill: var(--color-mutate-bg, #fdf1ed);
+  stroke: var(--color-mutate, #c86d51);
+}
+
+.graph-weight-pill.weight-path {
+  fill: var(--color-settled-bg, #eef5f0);
+  stroke: var(--color-settled, #4a6b53);
+}
+
+.graph-weight-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 11px;
+  font-weight: 700;
+  fill: var(--text-primary, #2b2623);
+  pointer-events: none;
+  user-select: none;
+}
+
+.graph-node-group {
+  cursor: pointer;
+}
+
+.graph-node-circle {
+  fill: var(--bg-card, #ffffff);
+  stroke: var(--border-tactile, #c8bfb2);
+  stroke-width: 2.5;
+  filter: drop-shadow(0 3px 5px rgba(0, 0, 0, 0.12));
+  transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.graph-node-circle.node-frontier {
+  fill: var(--color-pointer-bg, #fef7eb);
+  stroke: var(--color-pointer, #c88e32);
+  stroke-width: 3;
+}
+
+.graph-node-circle.node-visited {
+  fill: var(--color-active-bg, #ebf2eb);
+  stroke: var(--color-active, #5e825d);
+  stroke-width: 3;
+}
+
+.graph-node-circle.node-current {
+  fill: var(--color-mutate-bg, #fdf1ed);
+  stroke: var(--color-mutate, #c86d51);
+  stroke-width: 4;
+}
+
+.graph-node-circle.node-path {
+  fill: var(--color-settled-bg, #eef5f0);
+  stroke: var(--color-settled, #4a6b53);
+  stroke-width: 4;
+}
+
+.graph-node-label {
+  font-family: var(--font-sans, system-ui, sans-serif);
+  font-size: 14px;
+  font-weight: 800;
+  fill: var(--text-primary, #2b2623);
+  pointer-events: none;
+  user-select: none;
+}
+
+.graph-role-tag.role-start {
+  fill: var(--color-active, #5e825d);
+}
+
+.graph-role-tag.role-target {
+  fill: var(--color-mutate, #c86d51);
+}
+
+.graph-role-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 8.5px;
+  font-weight: 800;
+  fill: #ffffff;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+  user-select: none;
+}
+
+.graph-dist-badge {
+  fill: var(--bg-card, #ffffff);
+  stroke: var(--border-tactile, #e6dfd5);
+  stroke-width: 1.2;
+}
+
+.graph-dist-badge.dist-known {
+  fill: var(--color-pointer-bg, #fef7eb);
+  stroke: var(--color-pointer-border, #eed09d);
+}
+
+.graph-dist-text {
+  font-family: var(--font-mono, monospace);
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--text-primary, #2b2623);
+  pointer-events: none;
+  user-select: none;
+}
+
+.graph-bottom-strips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  width: 100%;
+  max-width: 700px;
+}
+
+.graph-strip-card {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.48rem 0.85rem;
+  background: var(--bg-card, #ffffff);
+  border: 1.5px solid var(--border-tactile, #e6dfd5);
+  border-radius: 10px;
+  box-shadow: var(--shadow-tactile-sm);
+  overflow-x: auto;
+}
+
+.graph-strip-title {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary, #6e6760);
+  white-space: nowrap;
+}
+
+.graph-chip-row {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-wrap: nowrap;
+}
+
+.graph-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.graph-chip.frontier {
+  background: var(--color-pointer-bg, #fef7eb);
+  border: 1px solid var(--color-pointer-border, #eed09d);
+  color: var(--color-pointer, #c88e32);
+}
+
+.graph-chip.visited {
+  background: var(--color-active-bg, #ebf2eb);
+  border: 1px solid var(--color-active-border, #a9c5a8);
+  color: var(--color-active, #5e825d);
+}
+
+.graph-chip.path {
+  background: var(--color-settled-bg, #eef5f0);
+  border: 1px solid var(--color-settled-border, #9fc4a7);
+  color: var(--color-settled, #4a6b53);
+}
+
+.graph-empty-chip {
+  font-size: 0.8rem;
+  color: var(--text-muted, #a49c94);
+  font-family: var(--font-mono, monospace);
+}
