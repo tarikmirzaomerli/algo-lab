@@ -245,3 +245,32 @@
   cursor: pointer;
   outline: none;
 }
+
+.custom-array-box {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.custom-array-input {
+  width: 190px;
+  padding: 0.36rem 0.7rem;
+  border-radius: 9999px;
+  border: 1.5px solid var(--border-tactile, #e6dfd5);
+  background: var(--bg-card, #ffffff);
+  color: var(--text-primary, #2b2623);
+  font-family: var(--font-mono, monospace);
+  font-size: 0.78rem;
+  outline: none;
+}
+
+.custom-array-input:focus {
+  border-color: var(--color-active, #5e825d);
+}
+
+.custom-array-err {
+  font-size: 0.74rem;
+  font-weight: 600;
+  color: var(--color-mutate, #c86d51);
+}

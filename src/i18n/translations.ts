@@ -35,6 +35,9 @@ export interface Translations {
   target: string;
   newTarget: string;
   randomNum: string;
+  customArrayPlaceholder: string;
+  applyCustom: string;
+  customArrayError: string;
 
   // Drawer & Metrics
   liveStatus: string;
@@ -156,6 +159,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     target: 'ARANAN HEDEF:',
     newTarget: 'Yeni Hedef Seç',
     randomNum: 'Rastgele Sayı',
+    customArrayPlaceholder: 'Özel dizi: 42, 7, 19, 3, 88',
+    applyCustom: 'Uygula',
+    customArrayError: '3–20 arası geçerli sayı girin (virgülle ayırın).',
     liveStatus: 'CANLI ADIM DURUMU',
     timeComplexity: 'Zaman Karmaşıklığı',
     spaceComplexity: 'Alan Karmaşıklığı',
@@ -263,6 +269,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         shortName: 'Merge Sort',
         desc: 'Diziyi iki eşit yarıya bölüp sıralı şekilde birleştiren kararlı algoritma.',
       },
+      'heap-sort': {
+        name: 'Heap Sort (Yığın Sıralaması)',
+        shortName: 'Heap Sort',
+        desc: 'Max-Heap yapısı kurarak her adımda en büyük elemanı sona alan O(n log n) yerinde sıralama algoritması.',
+      },
       'linear-search': {
         name: 'Linear Search (Doğrusal Arama)',
         shortName: 'Linear Search',
@@ -335,6 +346,9 @@ export const TRANSLATIONS: Record<Language, Translations> = {
     target: 'TARGET VALUE:',
     newTarget: 'Pick New Target',
     randomNum: 'Random Number',
+    customArrayPlaceholder: 'Custom array: 42, 7, 19, 3, 88',
+    applyCustom: 'Apply',
+    customArrayError: 'Enter 3–20 valid numbers separated by commas.',
     liveStatus: 'LIVE STEP STATUS',
     timeComplexity: 'Time Complexity',
     spaceComplexity: 'Space Complexity',
@@ -441,6 +455,11 @@ export const TRANSLATIONS: Record<Language, Translations> = {
         name: 'Merge Sort',
         shortName: 'Merge Sort',
         desc: 'Stable divide-and-conquer algorithm that divides list into halves and merges them.',
+      },
+      'heap-sort': {
+        name: 'Heap Sort',
+        shortName: 'Heap Sort',
+        desc: 'In-place O(n log n) comparison sort that builds a Max-Heap and repeatedly extracts the maximum element.',
       },
       'linear-search': {
         name: 'Linear Search',

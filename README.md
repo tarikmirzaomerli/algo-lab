@@ -4,7 +4,7 @@
 [![React](https://img.shields.io/badge/React-19.0-61DAFB?style=for-the-badge&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.7-3178C6?style=for-the-badge&logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-6.0-646CFF?style=for-the-badge&logo=vite)](https://vitejs.dev/)
-[![Tests Passing](https://img.shields.io/badge/Tests-540_Passed-4a6b53?style=for-the-badge&logo=vitest)](https://vitest.dev/)
+[![Tests Passing](https://img.shields.io/badge/Tests-542_Passed-4a6b53?style=for-the-badge&logo=vitest)](https://vitest.dev/)
 [![Bilingual](https://img.shields.io/badge/i18n-TR_%7C_EN-c88e32?style=for-the-badge)](https://algo-lab-app.netlify.app/)
 [![Theme](https://img.shields.io/badge/Theme-Light_%7C_Dark-2b2623?style=for-the-badge)](https://algo-lab-app.netlify.app/)
 [![CI](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml/badge.svg)](https://github.com/tarikmirzaomerli/algo-lab/actions/workflows/ci.yml)
@@ -24,12 +24,14 @@
 - **Binary Search Tree (BST)**: Otomatik hiyerarşik koordinat yerleşimi, SVG Bezier kavisli dallar, Düğüm Ekleme ve Arama.
 - **Canlı Ağaç Gezinmeleri (Traversals)**: `In-Order`, `Pre-Order`, `Post-Order` ve `Level-Order (BFS)` gezinmeleri sırasında aktif ziyaret sırası şeridi.
 
-### 3. ⚡ 5 Sıralama Algoritması (Sorting Algorithms)
+### 3. ⚡ 6 Sıralama Algoritması (Sorting Algorithms) + Özel Dizi Girişi
 - **Bubble Sort** (Baloncuk Sıralaması)
 - **Selection Sort** (Seçmeli Sıralama)
 - **Insertion Sort** (Araya Ekleme Sıralaması)
 - **Quick Sort** (Lomuto Bölümleme ile Hızlı Sıralama)
 - **Merge Sort** (Birleştirmeli Sıralama)
+- **Heap Sort** (Max-Heap Yerinde $O(n \log n)$ Sıralaması)
+- **Özel Dizi Girişi**: Kendi sayı dizinizi (`ör: 42, 7, 19, 3, 88`) doğrudan araç çubuğundan girip anında görselleştirme.
 
 ### 4. 🔍 5 Arama Algoritması (Searching Algorithms)
 - **Linear Search** (Doğrusal Arama)
@@ -116,7 +118,7 @@ Tarayıcınızda `http://localhost:5173` adresine giderek uygulamayı inceleyebi
 
 ## 🧪 Testleri Çalıştırma
 
-AlgoLab, 37 test dosyasında **540 adet birim ve entegrasyon testine** sahiptir:
+AlgoLab, 38 test dosyasında **542 adet birim ve entegrasyon testine** sahiptir:
 
 ```bash
 # Testleri tek seferde koşturmak için:

@@ -51,6 +51,7 @@ import { generateSelectionSortSnapshots } from './algorithms/sorting/selectionSo
 import { generateInsertionSortSnapshots } from './algorithms/sorting/insertionSort';
 import { generateQuickSortSnapshots } from './algorithms/sorting/quickSort';
 import { generateMergeSortSnapshots } from './algorithms/sorting/mergeSort';
+import { generateHeapSortSnapshots } from './algorithms/sorting/heapSort';
 import { generateLinearSearchSnapshots } from './algorithms/searching/linearSearch';
 import { generateBinarySearchSnapshots } from './algorithms/searching/binarySearch';
 import { generateJumpSearchSnapshots } from './algorithms/searching/jumpSearch';
@@ -181,6 +182,9 @@ export const App: React.FC = () => {
           break;
         case 'merge-sort':
           generatedSnapshots = generateMergeSortSnapshots(customArr);
+          break;
+        case 'heap-sort':
+          generatedSnapshots = generateHeapSortSnapshots(customArr);
           break;
         case 'linear-search':
           generatedSnapshots = generateLinearSearchSnapshots(customArr, customTarget);
@@ -433,6 +437,14 @@ export const App: React.FC = () => {
     rebuildItemSnapshots(selectedItemId, newTarget, initialArray);
   };
 
+  const handleApplyCustomArray = (values: number[]) => {
+    setArraySize(values.length);
+    setInitialArray(values);
+    if (values.length > 0) {
+      setCurrentTarget(values[Math.floor(values.length / 2)]);
+    }
+  };
+
   // Graph handlers
   const handleSelectGraphPreset = (presetId: GraphPresetId) => {
     const def = GRAPH_PRESETS[presetId];
@@ -524,6 +536,7 @@ export const App: React.FC = () => {
             onPresetArray={handlePresetArray}
             currentTarget={currentTarget}
             onRandomizeTarget={handleRandomizeTarget}
+            onApplyCustomArray={handleApplyCustomArray}
             graphPreset={graphPreset}
             graphNodes={activeGraphDef.nodes.map((n) => n.id)}
             graphStartNode={graphStartNode}

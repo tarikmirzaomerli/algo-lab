@@ -45,6 +45,7 @@ interface StructureActionToolbarProps {
   currentTarget?: number;
   onRandomizeTarget?: () => void;
   onSetCustomTarget?: (target: number) => void;
+  onApplyCustomArray?: (values: number[]) => void;
   // Graph Algorithms
   graphPreset?: GraphPresetId;
   graphNodes?: string[];
@@ -82,6 +83,7 @@ export const StructureActionToolbar: React.FC<StructureActionToolbarProps> = ({
   currentTarget,
   onRandomizeTarget,
   onSetCustomTarget: _onSetCustomTarget,
+  onApplyCustomArray,
   graphPreset = 'classic',
   graphNodes = [],
   graphStartNode = 'A',
@@ -91,6 +93,26 @@ export const StructureActionToolbar: React.FC<StructureActionToolbarProps> = ({
   onSelectGraphTarget,
 }) => {
   const [inputValue, setInputValue] = useState<string>('45');
+  const [customArrayText, setCustomArrayText] = useState<string>('');
+  const [customArrayError, setCustomArrayError] = useState<string | null>(null);
+
+  const handleApplyCustom = () => {
+    const tokens = customArrayText
+      .split(/[\s,;]+/)
+      .map((s) => s.trim())
+      .filter(Boolean);
+    const nums = tokens.map((tok) => Number(tok));
+    if (
+      nums.length < 3 ||
+      nums.length > 20 ||
+      nums.some((n) => !Number.isFinite(n) || !Number.isInteger(n) || n < 1 || n > 999)
+    ) {
+      setCustomArrayError(t.customArrayError);
+      return;
+    }
+    setCustomArrayError(null);
+    onApplyCustomArray?.(nums);
+  };
 
   const getNumericValue = () => {
     const parsed = parseInt(inputValue, 10);
@@ -302,6 +324,33 @@ export const StructureActionToolbar: React.FC<StructureActionToolbarProps> = ({
               className="pill-range-slider"
             />
           </div>
+
+          {onApplyCustomArray && (
+            <div className="custom-array-box">
+              <input
+                type="text"
+                value={customArrayText}
+                onChange={(e) => {
+                  setCustomArrayText(e.target.value);
+                  if (customArrayError) setCustomArrayError(null);
+                }}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter') handleApplyCustom();
+                }}
+                placeholder={t.customArrayPlaceholder}
+                aria-label={t.customArrayPlaceholder}
+                className="custom-array-input"
+              />
+              <button type="button" onClick={handleApplyCustom} className="pill-btn secondary">
+                <span>{t.applyCustom}</span>
+              </button>
+              {customArrayError && (
+                <span className="custom-array-err" role="alert">
+                  {customArrayError}
+                </span>
+              )}
+            </div>
+          )}
         </div>
       )}
 

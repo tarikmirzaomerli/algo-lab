@@ -4,6 +4,7 @@ import { generateSelectionSortSnapshots } from '../../algorithms/sorting/selecti
 import { generateInsertionSortSnapshots } from '../../algorithms/sorting/insertionSort';
 import { generateQuickSortSnapshots } from '../../algorithms/sorting/quickSort';
 import { generateMergeSortSnapshots } from '../../algorithms/sorting/mergeSort';
+import { generateHeapSortSnapshots } from '../../algorithms/sorting/heapSort';
 import { generateBinarySearchSnapshots } from '../../algorithms/searching/binarySearch';
 import { generateLinearSearchSnapshots } from '../../algorithms/searching/linearSearch';
 
@@ -40,6 +41,15 @@ describe('Algorithm Snapshot Generators', () => {
     const snapshots = generateMergeSortSnapshots(unsorted);
     const finalSnap = snapshots[snapshots.length - 1];
     expect(finalSnap.structureState.array).toEqual(sortedExpected);
+  });
+
+  it('Heap Sort should build Max-Heap and produce sorted final array in O(n log n)', () => {
+    const snapshots = generateHeapSortSnapshots(unsorted);
+    const finalSnap = snapshots[snapshots.length - 1];
+    expect(finalSnap.structureState.array).toEqual(sortedExpected);
+    expect(finalSnap.metrics.comparisons).toBeGreaterThan(0);
+    expect(finalSnap.metrics.swaps).toBeGreaterThan(0);
+    expect(finalSnap.structureState.sortedIndices.length).toBe(unsorted.length);
   });
 
   it('Linear Search should find target element', () => {

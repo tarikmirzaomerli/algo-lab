@@ -8,6 +8,7 @@ import { SELECTION_SORT_METADATA } from './sorting/selectionSort';
 import { INSERTION_SORT_METADATA } from './sorting/insertionSort';
 import { QUICK_SORT_METADATA } from './sorting/quickSort';
 import { MERGE_SORT_METADATA } from './sorting/mergeSort';
+import { HEAP_SORT_METADATA } from './sorting/heapSort';
 import { LINEAR_SEARCH_METADATA } from './searching/linearSearch';
 import { BINARY_SEARCH_METADATA } from './searching/binarySearch';
 import { JUMP_SEARCH_METADATA } from './searching/jumpSearch';
@@ -32,6 +33,7 @@ export const ALL_VISUALIZER_ITEMS: Record<string, VisualizerItemMetadata> = {
   'insertion-sort': INSERTION_SORT_METADATA,
   'quick-sort': QUICK_SORT_METADATA,
   'merge-sort': MERGE_SORT_METADATA,
+  'heap-sort': HEAP_SORT_METADATA,
 
   // Searching (All 5 Algorithms)
   'linear-search': LINEAR_SEARCH_METADATA,
@@ -70,7 +72,7 @@ export const CATEGORY_GROUPS: CategoryGroup[] = [
     id: 'sorting',
     name: 'Sıralama Algoritmaları',
     icon: 'ArrowDownUp',
-    itemIds: ['bubble-sort', 'selection-sort', 'insertion-sort', 'quick-sort', 'merge-sort'],
+    itemIds: ['bubble-sort', 'selection-sort', 'insertion-sort', 'quick-sort', 'merge-sort', 'heap-sort'],
   },
   {
     id: 'searching',
